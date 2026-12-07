@@ -1,0 +1,5 @@
+import { useEffect, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { content } from '../data/content'
+import './RoleTicker.css'
+export function RoleTicker(){const reduce=useReducedMotion();const [role,setRole]=useState(0);const [visible,setVisible]=useState(0);const [deleting,setDeleting]=useState(false);useEffect(()=>{if(reduce){setVisible(content.roles[0].length);return}const current=content.roles[role];const pause=visible===current.length&&!deleting?1050:visible===0&&deleting?250:undefined;const timer=window.setTimeout(()=>{if(!deleting&&visible<current.length)setVisible(v=>v+1);else if(!deleting)setDeleting(true);else if(visible>0)setVisible(v=>v-1);else{setDeleting(false);setRole(v=>(v+1)%content.roles.length)}},pause??(deleting?48:86));return()=>window.clearTimeout(timer)},[deleting,reduce,role,visible]);return <span className="role-ticker" aria-label={content.roles[role]}>{content.roles[role].slice(0,visible)}<span className="typing-caret" aria-hidden="true"/></span>}

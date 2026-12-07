@@ -1,0 +1,4 @@
+import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import { useEffect, useState } from 'react'
+export function ScrollProgress(){const {scrollYProgress}=useScroll();const reduce=useReducedMotion();return <motion.div className="scroll-progress" style={{scaleX:reduce?0:scrollYProgress}} aria-hidden="true"/>}
+export function CustomCursor(){const [point,setPoint]=useState({x:-100,y:-100});const [active,setActive]=useState(false);useEffect(()=>{if(matchMedia('(pointer: coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const move=(e:PointerEvent)=>{setPoint({x:e.clientX,y:e.clientY});setActive(!!(e.target as HTMLElement).closest('a,button,input,textarea'))};window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[]);return <div className={`custom-cursor ${active?'cursor-active':''}`} style={{transform:`translate3d(${point.x}px,${point.y}px,0)`}} aria-hidden="true"/>}

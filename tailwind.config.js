@@ -1,0 +1,1 @@
+export default { content: ['./index.html','./src/**/*.{js,ts,jsx,tsx}'], theme: { extend: { colors: { ink:'var(--ink)',paper:'var(--paper)',accent:'var(--accent)' }, fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif'],mono:['DM Mono','monospace']} } }, plugins: [] }
