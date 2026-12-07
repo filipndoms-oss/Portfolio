@@ -1,0 +1,2 @@
+.hero .hero-copy h1{flex-wrap:nowrap;white-space:nowrap;font-size:clamp(28px,8.8vw,104px);max-width:100%;letter-spacing:-.08em}
+@media(max-width:680px){.hero .hero-copy h1{font-size:clamp(27px,8.8vw,60px)}}

@@ -24,7 +24,7 @@ To make a production build locally, run `npm run build`. Preview the build with 
 
 ## Edit your content
 
-Update `src/data/content.ts`. Project entries are deliberately empty until real projects are ready. Contact handles remain placeholders; the supplied inbox and Discord self-links were not usable profile/contact links. The WhatsApp number is intentionally omitted and marked for guardian-approved publication.
+Update `src/data/content.ts`. Project entries are deliberately empty until real projects are ready. The Gmail and Discord links open the inbox destinations you supplied; they are not public profile links. The WhatsApp number is intentionally omitted and marked for guardian-approved publication.
 
 The contact form validates in the browser and shows a demo confirmation. It does not send, store, or transmit messages. Connect a trusted form service or backend before using it as a real contact form.
 
