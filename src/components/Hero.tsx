@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
-import profileImage from '../assets/image.jpg'
+import profileImage from 'img/image.png'
 import { content } from '../data/content'
 import { RoleTicker } from './RoleTicker'
 import './Hero.css'
